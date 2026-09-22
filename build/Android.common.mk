@@ -21,7 +21,7 @@ ART_TARGET_SUPPORTED_ARCH := arm arm64 mips mips64 x86 x86_64
 ART_HOST_SUPPORTED_ARCH := x86 x86_64
 
 ifneq ($(HOST_OS),darwin)
-  ART_HOST_SUPPORTED_ARCH := x86 x86_64
+  ART_HOST_SUPPORTED_ARCH := x86 x86_64 arm64
 else
   # Mac OS doesn't support low-4GB allocation in a 64-bit process. So we won't be able to create
   # our heaps.
@@ -83,6 +83,15 @@ ifeq ($(HOST_PREFER_32_BIT),true)
   2ND_ART_HOST_ARCH :=
   2ND_HOST_ARCH :=
   ART_HOST_OUT_SHARED_LIBRARIES := $(2ND_HOST_OUT_SHARED_LIBRARIES)
+  2ND_ART_HOST_OUT_SHARED_LIBRARIES :=
+else ifeq ($(HOST_ARCH),arm64)
+  # Native aarch64 build machine: 64-bit only, no second host arch
+  ART_PHONY_TEST_HOST_SUFFIX := 64
+  2ND_ART_PHONY_TEST_HOST_SUFFIX :=
+  ART_HOST_ARCH := arm64
+  2ND_ART_HOST_ARCH :=
+  2ND_HOST_ARCH :=
+  ART_HOST_OUT_SHARED_LIBRARIES := $(HOST_OUT_SHARED_LIBRARIES)
   2ND_ART_HOST_OUT_SHARED_LIBRARIES :=
 else
   ART_PHONY_TEST_HOST_SUFFIX := 64
