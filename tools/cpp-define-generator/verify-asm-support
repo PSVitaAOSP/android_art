@@ -82,7 +82,9 @@ if [[ $retval -ne 0 ]]; then
   exit $retval
 fi
 
-if ! diff "$ABS_ASM_SUPPORT_GEN_CHECKED_IN_COPY" "$OUTPUT_FILE"; then
+# Whitespace doesn't count: newer clang's preprocessor spaces the stringified
+# expressions differently (e.g. "Object:: ClassOffset()").
+if ! diff -w "$ABS_ASM_SUPPORT_GEN_CHECKED_IN_COPY" "$OUTPUT_FILE"; then
 
   if [[ $OVERWRITE_CHECKED_IN_COPY_IF_CHANGED == "y" ]]; then
     cp "$OUTPUT_FILE" "$ABS_ASM_SUPPORT_GEN_CHECKED_IN_COPY"
