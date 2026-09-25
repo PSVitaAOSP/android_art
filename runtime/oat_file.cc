@@ -1404,7 +1404,7 @@ OatFile::OatDexFile::OatDexFile(const OatFile* oat_file,
 OatFile::OatDexFile::OatDexFile(std::unique_ptr<TypeLookupTable>&& lookup_table)
     : lookup_table_(std::move(lookup_table)) {}
 
-OatFile::OatDexFile::~OatDexFile() {}
+OatDexFile::~OatDexFile() {}
 
 size_t OatFile::OatDexFile::FileSize() const {
   return reinterpret_cast<const DexFile::Header*>(dex_file_pointer_)->file_size_;
