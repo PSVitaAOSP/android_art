@@ -409,7 +409,10 @@ struct DexCacheStats {
                       num_methods(0) {}
 };
 
-static const bool kPreloadDexCachesEnabled = true;
+// Off: after the class preload it filled 2 of 26716 types, 30 of 127251 fields and no methods
+// (the boot image holds what the preload resolved), and walking every class of the boot class
+// path for that took the zygote 0.5 to 2.2 s, reading the dex files from the card.
+static const bool kPreloadDexCachesEnabled = false;
 
 // Disabled because it takes a long time (extra half second) but
 // gives almost no benefit in terms of saving private dirty pages.
