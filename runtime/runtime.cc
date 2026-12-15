@@ -17,6 +17,9 @@
 #include "runtime.h"
 
 // sys/mount.h has to come before linux/fs.h due to redefinition of MS_RDONLY, MS_BIND, etc
+#ifdef __ANDROID__
+#include <cutils/properties.h>
+#endif
 #include <sys/mount.h>
 #ifdef __linux__
 #include <linux/fs.h>
@@ -854,9 +857,15 @@ void Runtime::InitNonZygoteOrPostFork(
 
   StartSignalCatcher();
 
-  // Start the JDWP thread. If the command-line debugger flags specified "suspend=y",
-  // this will pause the runtime, so we probably want this to come last.
+  // Start the JDWP thread only when explicitly enabled via persist.sys.jdwp.enable=1
+  // to avoid spawning a debugger thread and socket in every app process on userdebug.
+#ifdef __ANDROID__
+  if (property_get_bool("persist.sys.jdwp.enable", false)) {
+    Dbg::StartJdwp();
+  }
+#else
   Dbg::StartJdwp();
+#endif
 }
 
 void Runtime::StartSignalCatcher() {
